@@ -1,0 +1,11 @@
+{
+  "domain": "thermostat_ai",
+  "name": "Thermostat AI",
+  "codeowners": ["@shadyhades7458"],
+  "config_flow": true,
+  "documentation": "https://github.com/shadyhades7458/thermostat-ai#readme",
+  "iot_class": "local_polling",
+  "integration_type": "hub",
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

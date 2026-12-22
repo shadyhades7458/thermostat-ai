@@ -1,0 +1,135 @@
+{
+  "title": "Thermostat AI",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Thermostat AI",
+        "description": "Thermostat, phone, schedule, notify service, weather, house vacation helpers, rooms.",
+        "data": {
+          "climate_entity": "Thermostat",
+          "tracker_entity": "Phone tracker",
+          "occupancy_entity": "Occupancy",
+          "notify_entity": "Notify (feed or phone)",
+          "notify_fallback": "Notify fallback",
+          "living_temp": "Living temperature",
+          "living_humidity": "Living humidity",
+          "bedroom_1_temp": "Sensor 1 temperature",
+          "bedroom_1_name": "Sensor 1 name",
+          "bedroom_1_room": "Sensor 1 room",
+          "bedroom_2_temp": "Sensor 2 temperature",
+          "bedroom_2_name": "Sensor 2 name",
+          "bedroom_2_room": "Sensor 2 room",
+          "bedroom_1_humidity": "Sensor 1 humidity",
+          "bedroom_2_humidity": "Sensor 2 humidity",
+          "office_temp": "Sensor 3 temperature",
+          "office_name": "Sensor 3 name",
+          "office_room": "Sensor 3 room",
+          "office_humidity": "Sensor 3 humidity",
+          "outdoor_temp": "Outside (weather or temp sensor)",
+          "schedule_entity": "Week schedule",
+          "vacation_entity": "House vacation",
+          "vacation_start_entity": "Vacation start",
+          "vacation_end_entity": "Vacation end",
+          "weather_entity": "Weather"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Thermostat AI is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "home": {
+        "title": "Thermostat AI"
+      },
+      "init": {
+        "title": "Add",
+        "description": "{sensors}",
+        "menu_options": {
+          "add_tracker": "Add tracker",
+          "add_occupancy": "Add occupancy",
+          "add_sensor": "Add temperature sensor",
+          "add_humidity": "Add humidity to a sensor",
+          "remove_item": "Remove something",
+          "edit_all": "Edit house entities",
+          "office_days": "Office days",
+          "aux_switch": "Aux heat switch"
+        },
+        "menu_option_descriptions": {
+          "add_tracker": "{trackers} added. Anyone home keeps the house Home.",
+          "add_occupancy": "{occupancy} added. Any on counts as occupied.",
+          "add_sensor": "{temps} added. Name and room. Bedroom feeds bedroom average.",
+          "add_humidity": "{humidity} have humidity.",
+          "remove_item": "Delete a tracker, occupancy, or sensor.",
+          "edit_all": "Thermostat, schedule, notify, living, vacation. Not the added lists.",
+          "office_days": "Pick every day you are in the office. Those days show Away.",
+          "aux_switch": "Switch that forces emergency heat. Change this if you swap thermostats."
+        }
+      },
+      "add_tracker": {
+        "title": "Add tracker",
+        "description": "Anyone home on a tracker keeps the house Home.",
+        "data": { "entity": "Tracker" }
+      },
+      "add_occupancy": {
+        "title": "Add occupancy",
+        "description": "Any occupancy sensor on counts as occupied.",
+        "data": { "entity": "Occupancy" }
+      },
+      "remove_item": {
+        "title": "Remove",
+        "data": { "item": "Item" }
+      },
+      "add_sensor": {
+        "title": "Add temperature sensor",
+        "description": "Name it and set the room. Bedroom rooms feed bedroom average. All named sensors feed house average.",
+        "data": {
+          "temp": "Temperature sensor",
+          "name": "Name",
+          "room": "Room",
+          "humidity": "Humidity (optional)"
+        }
+      },
+      "add_humidity": {
+        "title": "Add humidity",
+        "data": {
+          "name": "Sensor",
+          "humidity": "Humidity sensor"
+        }
+      },
+      "remove_sensor": {
+        "title": "Remove sensor",
+        "data": {
+          "name": "Sensor"
+        }
+      },
+      "aux_switch": {
+        "title": "Aux heat switch",
+        "description": "Pick the thermostat's Auxiliary heat switch (Ecobee: 'Auxiliary heat only').",
+        "data": { "aux_switch": "Aux switch" }
+      },
+      "office_days": {
+        "title": "Office days",
+        "description": "Pick every in-office day. Those work blocks show as Away. Leave a day off for WFH.",
+        "data": { "office_days": "In office" }
+      },
+      "edit_all": {
+        "title": "Existing",
+        "description": "Clear a field and submit to remove it. Add new ones from the menu.",
+        "data": {
+          "climate_entity": "Thermostat",
+          "schedule_entity": "Week schedule",
+          "notify_entity": "Notify",
+          "notify_fallback": "Notify fallback",
+          "outdoor_temp": "Outside",
+          "vacation_entity": "House vacation",
+          "vacation_start_entity": "Vacation start",
+          "vacation_end_entity": "Vacation end",
+          "living_temp": "Living temperature",
+          "living_humidity": "Living humidity"
+        }
+      }
+    }
+  }
+}

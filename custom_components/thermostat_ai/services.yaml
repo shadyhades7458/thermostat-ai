@@ -1,0 +1,59 @@
+execute:
+  name: Execute HVAC command
+  description: Send the current AI cool/heat targets to the thermostat.
+  fields:
+    force:
+      name: Force
+      description: Ignore min-runtime and already-at-target skips.
+      required: false
+      example: false
+      selector:
+        boolean:
+
+apply_schedule:
+  name: Apply schedule
+  description: Clear hold, set override to Auto, then send AI targets.
+
+clear_hold:
+  name: Clear hold
+  description: Same as apply schedule — expire HA hold, press the thermostat's clear hold (if exposed), send AI targets.
+
+start_hold:
+  name: Start hold
+  description: Hold wall override until the next schedule block.
+
+clear_manual_mode:
+  name: Clear manual mode
+  description: Set override to Auto, expire the manual-mode timer, apply schedule.
+
+run_fan:
+  name: Run fan
+  description: Turn the thermostat's fan on, then auto after the given minutes (or the helper).
+  fields:
+    minutes:
+      name: Minutes
+      description: How long to run. Defaults to the fan-minutes helper (min 1, max 120).
+      required: false
+      example: 15
+      selector:
+        number:
+          min: 1
+          max: 120
+          unit_of_measurement: min
+
+clear_fan:
+  name: Clear fan
+  description: Cancel a timed fan run and set fan to auto.
+
+mark_away:
+  name: Mark away session
+  description: Start an arrival-learning session (phone left). Usually automatic.
+
+learn_arrival:
+  name: Learn arrival
+  description: Score this return and nudge precool/preheat minutes. Usually automatic.
+
+reset_learning:
+  name: Reset learning
+  description: Wipe precool/preheat minutes, °F/min rates, and typical return (use after the April move).
+
